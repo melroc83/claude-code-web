@@ -1,0 +1,692 @@
+CREATE OR REPLACE TABLE `agentic-dai.logs.cloudaudit_googleapis_com_data_access` (
+  logName STRING,
+  resource STRUCT<
+    type STRING,
+    labels STRUCT<
+      project_id STRING,
+      location STRING
+    >
+  >,
+  protopayload_auditlog STRUCT<
+    serviceName STRING,
+    methodName STRING,
+    resourceName STRING,
+    resourceLocation STRUCT<
+      currentLocations ARRAY<STRING>,
+      originalLocations ARRAY<STRING>
+    >,
+    numResponseItems INT64,
+    status STRUCT<
+      code INT64,
+      message STRING
+    >,
+    authenticationInfo STRUCT<
+      principalEmail STRING,
+      authoritySelector STRING,
+      serviceAccountKeyName STRING,
+      serviceAccountDelegationInfo ARRAY<STRUCT<
+        principalSubject STRING,
+        firstPartyPrincipal STRUCT<
+          principalEmail STRING
+        >
+      >>
+    >,
+    principalSubject STRING,
+    serviceDelegationHistory STRUCT<
+      originalPrincipal STRING,
+      serviceMetadata ARRAY<STRUCT<
+        principalSubject STRING,
+        serviceDomain STRING
+      >>
+    >,
+    authorizationInfo ARRAY<STRUCT<
+      resource STRING,
+      permission STRING,
+      granted BOOL,
+      resourceAttributes STRUCT<
+        service STRING,
+        name STRING,
+        type STRING,
+        labels ARRAY<STRUCT<
+          key STRING,
+          value STRING
+        >>,
+        uid STRING,
+        annotations ARRAY<STRUCT<
+          key STRING,
+          value STRING
+        >>,
+        displayName STRING,
+        createTime TIMESTAMP,
+        updateTime TIMESTAMP,
+        deleteTime TIMESTAMP,
+        etag STRING,
+        location STRING
+      >,
+      permissionType STRING
+    >>,
+    policyViolationInfo STRUCT<
+      orgPolicyViolationInfo STRUCT<
+        resourceType STRING,
+        resourceTags ARRAY<STRUCT<
+          key STRING,
+          value STRING
+        >>,
+        violationInfo ARRAY<STRUCT<
+          constraint STRING,
+          errorMessage STRING,
+          checkedValue STRING,
+          policyType STRING
+        >>
+      >
+    >,
+    requestMetadata STRUCT<
+      callerIp STRING,
+      callerSuppliedUserAgent STRING,
+      callerNetwork STRING,
+      requestAttributes STRUCT<
+        id STRING,
+        method STRING,
+        headers ARRAY<STRUCT<
+          key STRING,
+          value STRING
+        >>,
+        path STRING,
+        host STRING,
+        scheme STRING,
+        query STRING,
+        time TIMESTAMP,
+        size INT64,
+        protocol STRING,
+        reason STRING,
+        auth STRUCT<
+          principal STRING,
+          audiences ARRAY<STRING>,
+          presenter STRING,
+          accessLevels ARRAY<STRING>
+        >
+      >,
+      destinationAttributes STRUCT<
+        ip STRING,
+        port INT64,
+        labels ARRAY<STRUCT<
+          key STRING,
+          value STRING
+        >>,
+        principal STRING,
+        regionCode STRING
+      >
+    >,
+    servicedata_v1_bigquery STRUCT<
+      tableInsertRequest STRUCT<
+        resource STRUCT<
+          tableName STRUCT<
+            projectId STRING,
+            datasetId STRING,
+            tableId STRING
+          >,
+          info STRUCT<
+            friendlyName STRING,
+            description STRING,
+            labels ARRAY<STRUCT<
+              key STRING,
+              value STRING
+            >>
+          >,
+          schemaJson STRING,
+          view STRUCT<
+            query STRING
+          >,
+          expireTime TIMESTAMP,
+          createTime TIMESTAMP,
+          truncateTime TIMESTAMP,
+          updateTime TIMESTAMP,
+          encryption STRUCT<
+            kmsKeyName STRING
+          >
+        >
+      >,
+      tableUpdateRequest STRUCT<
+        resource STRUCT<
+          tableName STRUCT<
+            projectId STRING,
+            datasetId STRING,
+            tableId STRING
+          >,
+          info STRUCT<
+            friendlyName STRING,
+            description STRING,
+            labels ARRAY<STRUCT<
+              key STRING,
+              value STRING
+            >>
+          >,
+          schemaJson STRING,
+          view STRUCT<
+            query STRING
+          >,
+          expireTime TIMESTAMP,
+          createTime TIMESTAMP,
+          truncateTime TIMESTAMP,
+          updateTime TIMESTAMP,
+          encryption STRUCT<
+            kmsKeyName STRING
+          >
+        >
+      >,
+      datasetListRequest STRUCT<
+        listAll BOOL
+      >,
+      datasetInsertRequest STRUCT<
+        resource STRUCT<
+          datasetName STRUCT<
+            projectId STRING,
+            datasetId STRING
+          >,
+          info STRUCT<
+            friendlyName STRING,
+            description STRING,
+            labels ARRAY<STRUCT<
+              key STRING,
+              value STRING
+            >>
+          >,
+          createTime TIMESTAMP,
+          updateTime TIMESTAMP,
+          acl STRUCT<
+            entries ARRAY<STRUCT<
+              role STRING,
+              groupEmail STRING,
+              userEmail STRING,
+              domain STRING,
+              specialGroup STRING,
+              viewName STRUCT<
+                projectId STRING,
+                datasetId STRING,
+                tableId STRING
+              >
+            >>
+          >
+        >
+      >,
+      datasetUpdateRequest STRUCT<
+        resource STRUCT<
+          datasetName STRUCT<
+            projectId STRING,
+            datasetId STRING
+          >,
+          info STRUCT<
+            friendlyName STRING,
+            description STRING,
+            labels ARRAY<STRUCT<
+              key STRING,
+              value STRING
+            >>
+          >,
+          createTime TIMESTAMP,
+          updateTime TIMESTAMP,
+          acl STRUCT<
+            entries ARRAY<STRUCT<
+              role STRING,
+              groupEmail STRING,
+              userEmail STRING,
+              domain STRING,
+              specialGroup STRING,
+              viewName STRUCT<
+                projectId STRING,
+                datasetId STRING,
+                tableId STRING
+              >
+            >>
+          >
+        >
+      >,
+      jobInsertRequest STRUCT<
+        resource STRUCT<
+          jobName STRUCT<
+            projectId STRING,
+            jobId STRING,
+            location STRING
+          >,
+          jobConfiguration STRUCT<
+            query STRUCT<
+              query STRING,
+              destinationTable STRUCT<
+                projectId STRING,
+                datasetId STRING,
+                tableId STRING
+              >,
+              createDisposition STRING,
+              writeDisposition STRING,
+              defaultDataset STRUCT<
+                projectId STRING,
+                datasetId STRING
+              >,
+              tableDefinitions ARRAY<STRUCT<
+                name STRING,
+                sourceUris ARRAY<STRING>
+              >>,
+              queryPriority STRING,
+              destinationTableEncryption STRUCT<
+                kmsKeyName STRING
+              >,
+              statementType STRING
+            >,
+            load STRUCT<
+              sourceUris ARRAY<STRING>,
+              schemaJson STRING,
+              destinationTable STRUCT<
+                projectId STRING,
+                datasetId STRING,
+                tableId STRING
+              >,
+              createDisposition STRING,
+              writeDisposition STRING,
+              destinationTableEncryption STRUCT<
+                kmsKeyName STRING
+              >
+            >,
+            `extract` STRUCT<
+              destinationUris ARRAY<STRING>,
+              sourceTable STRUCT<
+                projectId STRING,
+                datasetId STRING,
+                tableId STRING
+              >
+            >,
+            tableCopy STRUCT<
+              sourceTables ARRAY<STRUCT<
+                projectId STRING,
+                datasetId STRING,
+                tableId STRING
+              >>,
+              destinationTable STRUCT<
+                projectId STRING,
+                datasetId STRING,
+                tableId STRING
+              >,
+              createDisposition STRING,
+              writeDisposition STRING,
+              destinationTableEncryption STRUCT<
+                kmsKeyName STRING
+              >
+            >,
+            dryRun BOOL,
+            labels ARRAY<STRUCT<
+              key STRING,
+              value STRING
+            >>
+          >
+        >
+      >,
+      jobStatus STRUCT<
+        state STRING,
+        error STRUCT<
+          code INT64,
+          message STRING
+        >,
+        additionalErrors ARRAY<STRUCT<
+          code INT64,
+          message STRING
+        >>
+      >,
+      jobStatistics STRUCT<
+        createTime TIMESTAMP,
+        startTime TIMESTAMP,
+        endTime TIMESTAMP,
+        totalProcessedBytes INT64,
+        totalBilledBytes INT64,
+        billingTier INT64,
+        totalSlotMs INT64,
+        reservationUsage ARRAY<STRUCT<
+          name STRING,
+          slotMs INT64
+        >>,
+        reservation STRING,
+        referencedTables ARRAY<STRUCT<
+          projectId STRING,
+          datasetId STRING,
+          tableId STRING
+        >>,
+        totalTablesProcessed INT64,
+        referencedViews ARRAY<STRUCT<
+          projectId STRING,
+          datasetId STRING,
+          tableId STRING
+        >>,
+        totalViewsProcessed INT64,
+        queryOutputRowCount INT64,
+        totalLoadOutputBytes INT64
+      >
+    >,
+    jobQueryRequest STRUCT<
+      query STRING,
+      maxResults INT64,
+      defaultDataset STRUCT<
+        projectId STRING,
+        datasetId STRING
+      >,
+      projectId STRING,
+      dryRun BOOL
+    >,
+    jobGetQueryResultsRequest STRUCT<
+      maxResults INT64,
+      startRow INT64
+    >,
+    tableDataListRequest STRUCT<
+      startRow INT64,
+      maxResults INT64
+    >,
+    setIamPolicyRequest STRUCT<
+      resource STRING,
+      policy STRUCT<
+        version INT64,
+        bindings ARRAY<STRUCT<
+          role STRING,
+          members ARRAY<STRING>,
+          condition STRUCT<
+            expression STRING,
+            title STRING,
+            description STRING,
+            location STRING
+          >
+        >>,
+        auditConfigs ARRAY<STRUCT<
+          service STRING,
+          auditLogConfigs ARRAY<STRUCT<
+            logType STRING,
+            exemptedMembers ARRAY<STRING>
+          >>
+        >>,
+        etag STRING
+      >,
+      updateMask STRUCT<
+        paths ARRAY<STRING>
+      >
+    >,
+    tableInsertResponse STRUCT<
+      resource STRUCT<
+        tableName STRUCT<
+          projectId STRING,
+          datasetId STRING,
+          tableId STRING
+        >,
+        info STRUCT<
+          friendlyName STRING,
+          description STRING,
+          labels ARRAY<STRUCT<
+            key STRING,
+            value STRING
+          >>
+        >,
+        schemaJson STRING,
+        view STRUCT<
+          query STRING
+        >,
+        expireTime TIMESTAMP,
+        createTime TIMESTAMP,
+        truncateTime TIMESTAMP,
+        updateTime TIMESTAMP,
+        encryption STRUCT<
+          kmsKeyName STRING
+        >
+      >
+    >,
+    tableUpdateResponse STRUCT<
+      resource STRUCT<
+        tableName STRUCT<
+          projectId STRING,
+          datasetId STRING,
+          tableId STRING
+        >,
+        info STRUCT<
+          friendlyName STRING,
+          description STRING,
+          labels ARRAY<STRUCT<
+            key STRING,
+            value STRING
+          >>
+        >,
+        schemaJson STRING,
+        view STRUCT<
+          query STRING
+        >,
+        expireTime TIMESTAMP,
+        createTime TIMESTAMP,
+        truncateTime TIMESTAMP,
+        updateTime TIMESTAMP,
+        encryption STRUCT<
+          kmsKeyName STRING
+        >
+      >
+    >,
+    datasetInsertResponse STRUCT<
+      resource STRUCT<
+        datasetName STRUCT<
+          projectId STRING,
+          datasetId STRING
+        >,
+        info STRUCT<
+          friendlyName STRING,
+          description STRING,
+          labels ARRAY<STRUCT<
+            key STRING,
+            value STRING
+          >>
+        >,
+        createTime TIMESTAMP,
+        updateTime TIMESTAMP,
+        acl STRUCT<
+          entries ARRAY<STRUCT<
+            role STRING,
+            groupEmail STRING,
+            userEmail STRING,
+            domain STRING,
+            specialGroup STRING,
+            viewName STRUCT<
+              projectId STRING,
+              datasetId STRING,
+              tableId STRING
+            >
+          >>
+        >
+      >
+    >,
+    datasetUpdateResponse STRUCT<
+      resource STRUCT<
+        datasetName STRUCT<
+          projectId STRING,
+          datasetId STRING
+        >,
+        info STRUCT<
+          friendlyName STRING,
+          description STRING,
+          labels ARRAY<STRUCT<
+            key STRING,
+            value STRING
+          >>
+        >,
+        createTime TIMESTAMP,
+        updateTime TIMESTAMP,
+        acl STRUCT<
+          entries ARRAY<STRUCT<
+            role STRING,
+            groupEmail STRING,
+            userEmail STRING,
+            domain STRING,
+            specialGroup STRING,
+            viewName STRUCT<
+              projectId STRING,
+              datasetId STRING,
+              tableId STRING
+            >
+          >>
+        >
+      >
+    >,
+    jobInsertResponse STRUCT<
+      resource STRUCT<
+        jobName STRUCT<
+          projectId STRING,
+          jobId STRING,
+          location STRING
+        >,
+        jobConfiguration STRUCT<
+          query STRUCT<
+            query STRING,
+            destinationTable STRUCT<
+              projectId STRING,
+              datasetId STRING,
+              tableId STRING
+            >,
+            createDisposition STRING,
+            writeDisposition STRING,
+            defaultDataset STRUCT<
+              projectId STRING,
+              datasetId STRING
+            >,
+            tableDefinitions ARRAY<STRUCT<
+              name STRING,
+              sourceUris ARRAY<STRING>
+            >>,
+            queryPriority STRING,
+            destinationTableEncryption STRUCT<
+              kmsKeyName STRING
+            >,
+            statementType STRING
+          >,
+          load STRUCT<
+            sourceUris ARRAY<STRING>,
+            schemaJson STRING,
+            destinationTable STRUCT<
+              projectId STRING,
+              datasetId STRING,
+              tableId STRING
+            >,
+            createDisposition STRING,
+            writeDisposition STRING,
+            destinationTableEncryption STRUCT<
+              kmsKeyName STRING
+            >
+          >,
+          `extract` STRUCT<
+            destinationUris ARRAY<STRING>,
+            sourceTable STRUCT<
+              projectId STRING,
+              datasetId STRING,
+              tableId STRING
+            >
+          >,
+          tableCopy STRUCT<
+            sourceTables ARRAY<STRUCT<
+              projectId STRING,
+              datasetId STRING,
+              tableId STRING
+            >>,
+            destinationTable STRUCT<
+              projectId STRING,
+              datasetId STRING,
+              tableId STRING
+            >,
+            createDisposition STRING,
+            writeDisposition STRING,
+            destinationTableEncryption STRUCT<
+              kmsKeyName STRING
+            >
+          >,
+          dryRun BOOL,
+          labels ARRAY<STRUCT<
+            key STRING,
+            value STRING
+          >>
+        >
+      >
+    >,
+    jobStatus STRUCT<
+      state STRING,
+      error STRUCT<
+        code INT64,
+        message STRING
+      >,
+      additionalErrors ARRAY<STRUCT<
+        code INT64,
+        message STRING
+      >>
+    >,
+    jobStatistics STRUCT<
+      createTime TIMESTAMP,
+      startTime TIMESTAMP,
+      endTime TIMESTAMP,
+      totalProcessedBytes INT64,
+      totalBilledBytes INT64,
+      billingTier INT64,
+      totalSlotMs INT64,
+      reservationUsage ARRAY<STRUCT<
+        name STRING,
+        slotMs INT64
+      >>,
+      reservation STRING,
+      referencedTables ARRAY<STRUCT<
+        projectId STRING,
+        datasetId STRING,
+        tableId STRING
+      >>,
+      totalTablesProcessed INT64,
+      referencedViews ARRAY<STRUCT<
+        projectId STRING,
+        datasetId STRING,
+        tableId STRING
+      >>,
+      totalViewsProcessed INT64,
+      queryOutputRowCount INT64,
+      totalLoadOutputBytes INT64
+    >
+  >,
+  textPayload STRING,
+  timestamp TIMESTAMP,
+  receiveTimestamp TIMESTAMP,
+  severity STRING,
+  insertId STRING,
+  httpRequest STRUCT<
+    requestMethod STRING,
+    requestUrl STRING,
+    requestSize INT64,
+    status INT64,
+    responseSize INT64,
+    userAgent STRING,
+    remoteIp STRING,
+    serverIp STRING,
+    referer STRING,
+    cacheLookup BOOL,
+    cacheHit BOOL,
+    cacheValidatedWithOriginServer BOOL,
+    cacheFillBytes INT64,
+    protocol STRING
+  >,
+  operation STRUCT<
+    id STRING,
+    producer STRING,
+    first BOOL,
+    last BOOL
+  >,
+  trace STRING,
+  spanId STRING,
+  traceSampled BOOL,
+  sourceLocation STRUCT<
+    file STRING,
+    line INT64,
+    function STRING
+  >,
+  split STRUCT<
+    uid STRING,
+    index INT64,
+    totalSplits INT64
+  >,
+  errorGroups ARRAY<STRUCT<
+    id STRING
+  >>
+)
+PARTITION BY DATE(timestamp)
+OPTIONS (
+  expiration_timestamp=TIMESTAMP "9999-12-31T23:59:59.999Z"
+);

@@ -1,0 +1,7 @@
+CREATE OR REPLACE TABLE `agentic-dai.silver.media_content_cleaned`
+(
+  content_id STRING NOT NULL,
+  content_type STRING,
+  genre STRING,
+  release_date DATE
+);

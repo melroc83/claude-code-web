@@ -1,0 +1,6 @@
+CREATE OR REPLACE TABLE `agentic-dai.utility.garbage_table`
+(
+  table_name STRING,
+  column_name STRING,
+  value STRING,
+)

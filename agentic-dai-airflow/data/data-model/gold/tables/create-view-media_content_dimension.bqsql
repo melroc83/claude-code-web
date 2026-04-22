@@ -1,0 +1,4 @@
+CREATE OR REPLACE VIEW `agentic-dai.gold.media_content_dimension`
+AS SELECT 
+        DISTINCT *
+    FROM `silver.media_content_cleaned`;

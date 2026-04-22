@@ -1,0 +1,10 @@
+CREATE OR REPLACE TABLE `agentic-dai.gold.telcomedia_facts`
+(
+  customer_id STRING NOT NULL,
+  month DATE,
+  total_revenue FLOAT64,
+  total_data_usage_gb FLOAT64,
+  total_content_hours FLOAT64,
+  avg_engagement_score FLOAT64,
+  churn_flag INT64
+);

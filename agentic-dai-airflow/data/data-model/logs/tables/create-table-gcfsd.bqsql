@@ -1,0 +1,82 @@
+CREATE OR REPLACE TABLE `agentic-dai.logs.gcfsd` (
+  logName STRING,
+  resource STRUCT<
+    type STRING,
+    labels STRUCT<
+      cluster_name STRING,
+      location STRING,
+      project_id STRING,
+      node_name STRING
+    >
+  >,
+  textPayload STRING,
+  jsonPayload STRUCT<
+    _exe STRING,
+    syslog_identifier STRING,
+    _runtime_scope STRING,
+    _systemd_slice STRING,
+    _systemd_cgroup STRING,
+    _boot_id STRING,
+    _cap_effective STRING,
+    _gid STRING,
+    _systemd_invocation_id STRING,
+    _stream_id STRING,
+    _cmdline STRING,
+    _machine_id STRING,
+    _hostname STRING,
+    priority STRING,
+    _transport STRING,
+    _pid STRING,
+    message STRING,
+    _uid STRING,
+    _systemd_unit STRING,
+    _comm STRING,
+    syslog_facility STRING
+  >,
+  timestamp TIMESTAMP,
+  receiveTimestamp TIMESTAMP,
+  severity STRING,
+  insertId STRING,
+  httpRequest STRUCT<
+    requestMethod STRING,
+    requestUrl STRING,
+    requestSize INT64,
+    status INT64,
+    responseSize INT64,
+    userAgent STRING,
+    remoteIp STRING,
+    serverIp STRING,
+    referer STRING,
+    cacheLookup BOOL,
+    cacheHit BOOL,
+    cacheValidatedWithOriginServer BOOL,
+    cacheFillBytes INT64,
+    protocol STRING
+  >,
+  operation STRUCT<
+    id STRING,
+    producer STRING,
+    first BOOL,
+    last BOOL
+  >,
+  trace STRING,
+  spanId STRING,
+  traceSampled BOOL,
+  sourceLocation STRUCT<
+    file STRING,
+    line INT64,
+    function STRING
+  >,
+  split STRUCT<
+    uid STRING,
+    index INT64,
+    totalSplits INT64
+  >,
+  errorGroups ARRAY<STRUCT<
+    id STRING
+  >>
+)
+PARTITION BY DATE(timestamp)
+OPTIONS (
+  expiration_timestamp=TIMESTAMP "9999-12-31T23:59:59.999Z"
+);

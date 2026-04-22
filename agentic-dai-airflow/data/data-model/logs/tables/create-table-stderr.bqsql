@@ -1,0 +1,111 @@
+CREATE OR REPLACE TABLE `agentic-dai.logs.stderr` (
+  logName STRING,
+  resource STRUCT<
+    type STRING,
+    labels STRUCT<
+      location STRING,
+      project_id STRING,
+      namespace_name STRING,
+      pod_name STRING,
+      container_name STRING,
+      cluster_name STRING
+    >
+  >,
+  textPayload STRING,
+  jsonPayload STRUCT<
+    message STRING,
+    pid STRING,
+    level STRING,
+    error STRING,
+    subsys STRING,
+    msg STRING,
+    func STRING,
+    name STRING,
+    ts STRING,
+    size FLOAT64,
+    caller STRING,
+    err STRING,
+    component STRING,
+    nodesperreplica FLOAT64,
+    preventsinglepointfailure BOOL,
+    coresperreplica FLOAT64,
+    includeunschedulablenodes BOOL,
+    scrape_target STRING,
+    stacktrace STRING,
+    nodename STRING,
+    nodeid FLOAT64,
+    ipaddr STRING
+  >,
+  timestamp TIMESTAMP,
+  receiveTimestamp TIMESTAMP,
+  severity STRING,
+  insertId STRING,
+  httpRequest STRUCT<
+    requestMethod STRING,
+    requestUrl STRING,
+    requestSize INT64,
+    status INT64,
+    responseSize INT64,
+    userAgent STRING,
+    remoteIp STRING,
+    serverIp STRING,
+    referer STRING,
+    cacheLookup BOOL,
+    cacheHit BOOL,
+    cacheValidatedWithOriginServer BOOL,
+    cacheFillBytes INT64,
+    protocol STRING
+  >,
+  labels STRUCT<
+    compute_googleapis_com_resource_name STRING,
+    k8s_pod_pod_template_hash STRING,
+    k8s_pod_component STRING,
+    k8s_pod_k8s_app STRING,
+    k8s_pod_pod_template_generation STRING,
+    k8s_pod_controller_revision_hash STRING,
+    k8s_pod_kubernetes_io_cluster_service STRING,
+    k8s_pod_nodetype STRING,
+    k8s_pod_networking_gke_io_dns_provider STRING,
+    k8s_pod_addonmanager_kubernetes_io_mode STRING,
+    k8s_pod_name STRING,
+    logging_gke_io_top_level_controller_name STRING,
+    logging_gke_io_top_level_controller_type STRING,
+    k8s_pod_version STRING,
+    k8s_pod_app STRING,
+    k8s_pod_app_kubernetes_io_version STRING,
+    k8s_pod_app_kubernetes_io_name STRING,
+    k8s_pod_job_name STRING,
+    k8s_pod_batch_kubernetes_io_controller_uid STRING,
+    k8s_pod_run STRING,
+    k8s_pod_controller_uid STRING,
+    k8s_pod_batch_kubernetes_io_job_name STRING,
+    k8s_pod_gcsfuse_consumer STRING,
+    k8s_pod_composer_system_pod STRING
+  >,
+  operation STRUCT<
+    id STRING,
+    producer STRING,
+    first BOOL,
+    last BOOL
+  >,
+  trace STRING,
+  spanId STRING,
+  traceSampled BOOL,
+  sourceLocation STRUCT<
+    file STRING,
+    line INT64,
+    function STRING
+  >,
+  split STRUCT<
+    uid STRING,
+    index INT64,
+    totalSplits INT64
+  >,
+  errorGroups ARRAY<STRUCT<
+    id STRING
+  >>
+)
+PARTITION BY DATE(timestamp)
+OPTIONS (
+  expiration_timestamp=TIMESTAMP "9999-12-31T23:59:59.999Z"
+);

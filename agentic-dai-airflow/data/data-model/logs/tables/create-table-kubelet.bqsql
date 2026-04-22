@@ -1,0 +1,81 @@
+CREATE OR REPLACE TABLE `agentic-dai.logs.kubelet` (
+  logName STRING,
+  resource STRUCT<
+    type STRING,
+    labels STRUCT<
+      project_id STRING,
+      location STRING,
+      cluster_name STRING,
+      node_name STRING
+    >
+  >,
+  textPayload STRING,
+  jsonPayload STRUCT<
+    syslog_facility STRING,
+    _gid STRING,
+    _stream_id STRING,
+    message STRING,
+    _comm STRING,
+    _systemd_invocation_id STRING,
+    _runtime_scope STRING,
+    _boot_id STRING,
+    _machine_id STRING,
+    _uid STRING,
+    _exe STRING,
+    _systemd_unit STRING,
+    _cap_effective STRING,
+    _hostname STRING,
+    _systemd_slice STRING,
+    _systemd_cgroup STRING,
+    priority STRING,
+    _pid STRING,
+    syslog_identifier STRING,
+    _transport STRING
+  >,
+  timestamp TIMESTAMP,
+  receiveTimestamp TIMESTAMP,
+  severity STRING,
+  insertId STRING,
+  httpRequest STRUCT<
+    requestMethod STRING,
+    requestUrl STRING,
+    requestSize INT64,
+    status INT64,
+    responseSize INT64,
+    userAgent STRING,
+    remoteIp STRING,
+    serverIp STRING,
+    referer STRING,
+    cacheLookup BOOL,
+    cacheHit BOOL,
+    cacheValidatedWithOriginServer BOOL,
+    cacheFillBytes INT64,
+    protocol STRING
+  >,
+  operation STRUCT<
+    id STRING,
+    producer STRING,
+    first BOOL,
+    last BOOL
+  >,
+  trace STRING,
+  spanId STRING,
+  traceSampled BOOL,
+  sourceLocation STRUCT<
+    file STRING,
+    line INT64,
+    function STRING
+  >,
+  split STRUCT<
+    uid STRING,
+    index INT64,
+    totalSplits INT64
+  >,
+  errorGroups ARRAY<STRUCT<
+    id STRING
+  >>
+)
+PARTITION BY DATE(timestamp)
+OPTIONS (
+  expiration_timestamp=TIMESTAMP "9999-12-31T23:59:59.999Z"
+);

@@ -1,0 +1,7 @@
+SELECT 
+    e.customer_id,
+    c.content_type,
+    AVG(e.engagement_score) AS avg_engagement_score
+FROM agentic-dai.raw.engagement_metrics e
+JOIN agentic-dai.raw.media_content c ON e.content_id = c.content_id
+GROUP BY e.customer_id, c.content_type;

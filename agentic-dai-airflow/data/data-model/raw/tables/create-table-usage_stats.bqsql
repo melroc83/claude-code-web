@@ -1,0 +1,13 @@
+CREATE OR REPLACE EXTERNAL TABLE `agentic-dai.raw.usage_stats`
+(
+  customer_id STRING NOT NULL,
+  data_usage_gb FLOAT64,
+  content_hours FLOAT64,
+  billing_cycle_date DATE,
+  ingestion_dt DATETIME NOT NULL
+)
+OPTIONS(
+  skip_leading_rows=1,
+  format="CSV",
+  uris=["gs://digital-media-external-bq/usage_stats/*"]
+);

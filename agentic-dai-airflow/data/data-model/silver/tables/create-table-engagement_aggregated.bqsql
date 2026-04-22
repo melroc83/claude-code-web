@@ -1,0 +1,6 @@
+CREATE OR REPLACE TABLE `agentic-dai.silver.engagement_aggregated`
+(
+  customer_id STRING NOT NULL,
+  content_type STRING,
+  avg_engagement_score FLOAT64
+);

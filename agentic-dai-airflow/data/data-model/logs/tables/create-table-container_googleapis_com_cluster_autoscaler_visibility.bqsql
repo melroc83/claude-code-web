@@ -1,0 +1,87 @@
+CREATE OR REPLACE TABLE `agentic-dai.logs.container_googleapis_com_cluster_autoscaler_visibility` (
+  logName STRING,
+  resource STRUCT<
+    type STRING,
+    labels STRUCT<
+      project_id STRING,
+      cluster_name STRING,
+      location STRING
+    >
+  >,
+  textPayload STRING,
+  jsonPayload STRUCT<
+    nodecisionstatus STRUCT<
+      noscaledown STRUCT<
+        nodes ARRAY<STRUCT<
+          reason STRUCT<
+            messageid STRING,
+            parameters ARRAY<STRING>
+          >,
+          node STRUCT<
+            cpuratio FLOAT64,
+            name STRING,
+            mig STRUCT<
+              name STRING,
+              nodepool STRING,
+              zone STRING
+            >,
+            memratio FLOAT64
+          >
+        >>,
+        nodestotalcount FLOAT64
+      >,
+      measuretime STRING
+    >,
+    status STRUCT<
+      autoscalednodescount FLOAT64,
+      autoscalednodestarget FLOAT64,
+      measuretime STRING
+    >
+  >,
+  timestamp TIMESTAMP,
+  receiveTimestamp TIMESTAMP,
+  severity STRING,
+  insertId STRING,
+  httpRequest STRUCT<
+    requestMethod STRING,
+    requestUrl STRING,
+    requestSize INT64,
+    status INT64,
+    responseSize INT64,
+    userAgent STRING,
+    remoteIp STRING,
+    serverIp STRING,
+    referer STRING,
+    cacheLookup BOOL,
+    cacheHit BOOL,
+    cacheValidatedWithOriginServer BOOL,
+    cacheFillBytes INT64,
+    protocol STRING
+  >,
+  operation STRUCT<
+    id STRING,
+    producer STRING,
+    first BOOL,
+    last BOOL
+  >,
+  trace STRING,
+  spanId STRING,
+  traceSampled BOOL,
+  sourceLocation STRUCT<
+    file STRING,
+    line INT64,
+    function STRING
+  >,
+  split STRUCT<
+    uid STRING,
+    index INT64,
+    totalSplits INT64
+  >,
+  errorGroups ARRAY<STRUCT<
+    id STRING
+  >>
+)
+PARTITION BY DATE(timestamp)
+OPTIONS (
+  expiration_timestamp=TIMESTAMP "9999-12-31T23:59:59.999Z"
+);

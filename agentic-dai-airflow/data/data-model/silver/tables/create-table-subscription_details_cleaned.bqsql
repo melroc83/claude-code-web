@@ -1,0 +1,8 @@
+CREATE OR REPLACE TABLE `agentic-dai.silver.subscription_details_cleaned`
+(
+  customer_id STRING NOT NULL,
+  subscription_type STRING,
+  monthly_fee FLOAT64,
+  start_date DATE,
+  end_date DATE
+);

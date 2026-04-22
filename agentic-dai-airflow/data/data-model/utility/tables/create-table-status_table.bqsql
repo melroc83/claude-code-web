@@ -1,0 +1,9 @@
+CREATE OR REPLACE TABLE `agentic-dai.utility.status_table`
+(
+  task_id STRING NOT NULL,
+  status STRING NOT NULL,
+  depends_by ARRAY<STRING>,
+  task_dt DATETIME NOT NULL
+)
+PARTITION BY
+  DATE(task_dt);

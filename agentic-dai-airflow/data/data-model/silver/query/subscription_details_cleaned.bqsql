@@ -1,0 +1,9 @@
+SELECT 
+    customer_id,
+    subscription_type,
+    monthly_fee,
+    start_date,
+    COALESCE(end_date, CURRENT_DATE) AS end_date
+FROM agentic-dai.raw.subscription_details
+WHERE customer_id IS NOT NULL
+QUALIFY row_number() over (PARTITION BY customer_id ORDER BY ingestion_dt DESC) = 1;

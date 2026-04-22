@@ -1,0 +1,14 @@
+CREATE OR REPLACE EXTERNAL TABLE `agentic-dai.raw.subscription_details`
+(
+  customer_id STRING NOT NULL,
+  subscription_type STRING,
+  monthly_fee FLOAT64,
+  start_date DATE,
+  end_date DATE,
+  ingestion_dt DATETIME NOT NULL
+)
+OPTIONS(
+  skip_leading_rows=1,
+  format="CSV",
+  uris=["gs://digital-media-external-bq/subscription_details/*"]
+);

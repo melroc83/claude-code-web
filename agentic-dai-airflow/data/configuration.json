@@ -1,0 +1,11 @@
+{
+  "project_id": "agentic-dai",
+  "silver_dataset_id": "silver",
+  "gold_dataset_id": "gold",
+  "sql_queries_folder": "data-model/",
+  "silver_queries_subfolder": "silver/query/",
+  "gold_queries_subfolder": "gold/query/",
+  "utility_dataset": "utility",
+  "status_table_id": "status_table",
+  "utility_queries_subfolder": "utility/query/"
+}

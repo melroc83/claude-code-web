@@ -1,0 +1,8 @@
+SELECT
+    content_id,
+    content_type,
+    genre,
+    release_date
+FROM `raw.media_content`
+WHERE content_id IS NOT NULL
+QUALIFY row_number() over (PARTITION BY content_id ORDER BY ingestion_dt DESC) = 1;

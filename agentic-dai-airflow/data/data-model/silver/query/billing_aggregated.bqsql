@@ -1,0 +1,10 @@
+SELECT 
+    customer_id,
+    DATE_TRUNC(billing_cycle_date, month) AS month,
+    SUM(total_amount) AS total_revenue,
+    CASE 
+        WHEN COUNT(CASE WHEN payment_status = 'FAILED' THEN 1 END) > 0 THEN 1 
+        ELSE 0 
+    END AS churn_flag
+FROM agentic-dai.raw.billing_info
+GROUP BY customer_id, DATE_TRUNC(billing_cycle_date, month);

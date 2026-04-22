@@ -1,0 +1,7 @@
+SELECT 
+    customer_id,
+    DATE_TRUNC(billing_cycle_date, month) AS month,
+    SUM(data_usage_gb) AS total_data_usage_gb,
+    SUM(content_hours) AS total_content_hours
+FROM agentic-dai.raw.usage_stats
+GROUP BY customer_id, DATE_TRUNC(billing_cycle_date, month);

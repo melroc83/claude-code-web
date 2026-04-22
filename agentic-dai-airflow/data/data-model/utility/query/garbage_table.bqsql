@@ -1,0 +1,6 @@
+SELECT
+  "raw.customer_info" as table_name ,
+  "age" as affected_column_name,
+  TO_JSON_STRING(c) as affected_record,
+FROM agentic-dai.raw.customer_info c
+WHERE age < 18 OR age >100

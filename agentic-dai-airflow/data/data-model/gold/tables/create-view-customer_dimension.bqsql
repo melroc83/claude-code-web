@@ -1,0 +1,4 @@
+CREATE OR REPLACE VIEW `agentic-dai.gold.customer_dimension`
+AS SELECT DISTINCT
+    *
+FROM `silver.customer_cleaned`;

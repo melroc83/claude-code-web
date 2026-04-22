@@ -1,0 +1,34 @@
+WITH arpu_kpi AS (
+    SELECT 
+        months,
+        SUM(total_revenue) / COUNT(DISTINCT customer_id) AS ARPU
+    FROM gold.telcomedia_facts
+    GROUP BY months
+), churn_rate_kpi AS (
+    SELECT 
+        months,
+        SUM(churn_flag) * 100.0 / COUNT(customer_id) AS churn_rate
+    FROM gold.telcomedia_facts
+    GROUP BY months
+)
+SELECT 
+    b.customer_id,
+    b.months,
+    b.total_revenue,
+    u.total_data_usage_gb,
+    u.total_content_hours
+    e.avg_engagement_score,
+    b.churn_flag,
+    ak.ARPU,
+    crk.churn_rate
+FROM `silver.billingaggregated` b
+LEFT JOIN `silver.usage_aggregated` u
+    ON b.customer_id = u.customer_id AND b.months = u.months
+LEFT JOIN `silver.engagement_aggregated` e
+    ON b.customer_id = e.customer_id
+LEFT JOIN `silver.customer_cleaned` c
+    ON b.customer_id = c.customer_id
+LEFT JOIN arpu_kpi ak
+    ON b.months = ak.months
+LEFT JOIN churn_rate_kpi crk
+    ON b.months = crk.months;

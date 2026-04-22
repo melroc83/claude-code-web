@@ -1,0 +1,9 @@
+CREATE OR REPLACE TABLE `agentic-dai.silver.customer_cleaned`
+(
+  customer_id STRING NOT NULL,
+  first_name STRING,
+  last_name STRING,
+  gender STRING,
+  age INT64,
+  location STRING
+);

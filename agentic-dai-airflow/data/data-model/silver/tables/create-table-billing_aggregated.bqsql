@@ -1,0 +1,7 @@
+CREATE OR REPLACE TABLE `agentic-dai.silver.billing_aggregated`
+(
+  customer_id STRING NOT NULL,
+  month DATE,
+  total_revenue FLOAT64,
+  churn_flag INT64
+);

@@ -1,0 +1,7 @@
+CREATE OR REPLACE TABLE `agentic-dai.silver.usage_aggregated`
+(
+  customer_id STRING NOT NULL,
+  month DATE,
+  total_data_usage_gb FLOAT64,
+  total_content_hours FLOAT64
+);

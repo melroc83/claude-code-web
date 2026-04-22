@@ -1,0 +1,13 @@
+CREATE OR REPLACE EXTERNAL TABLE `agentic-dai.raw.engagement_metrics`
+(
+  customer_id STRING NOT NULL,
+  content_id STRING NOT NULL,
+  engagement_score FLOAT64,
+  interaction_date DATE,
+  ingestion_dt DATETIME NOT NULL
+)
+OPTIONS(
+  skip_leading_rows=1,
+  format="CSV",
+  uris=["gs://digital-media-external-bq/engagement_metrics/*"]
+);

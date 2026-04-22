@@ -1,0 +1,13 @@
+CREATE OR REPLACE EXTERNAL TABLE `agentic-dai.raw.billing_info`
+(
+  customer_id STRING NOT NULL,
+  billing_cycle_date DATE,
+  total_amount FLOAT64,
+  payment_status STRING,
+  ingestion_dt DATETIME NOT NULL
+)
+OPTIONS(
+  skip_leading_rows=1,
+  format="CSV",
+  uris=["gs://digital-media-external-bq/billing_info/*"]
+);

@@ -1,0 +1,13 @@
+CREATE OR REPLACE EXTERNAL TABLE `agentic-dai.raw.media_content`
+(
+  content_id STRING NOT NULL,
+  content_type STRING,
+  genre STRING,
+  release_date DATE,
+  ingestion_dt DATETIME NOT NULL
+)
+OPTIONS(
+  skip_leading_rows=1,
+  format="CSV",
+  uris=["gs://digital-media-external-bq/media_content/*"]
+);

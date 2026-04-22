@@ -1,0 +1,10 @@
+SELECT
+    customer_id,
+    TRIM(first_name) AS first_name,
+    TRIM(last_name) AS last_name,
+    LOWER(TRIM(gender)) AS gender,
+    age,
+    UPPER(TRIM(location)) AS location
+FROM agentic-dai.raw.customer_info
+WHERE customer_id IS NOT NULL AND age >= 18 AND age <=100
+QUALIFY row_number() over (PARTITION BY customer_id ORDER BY ingestion_dt DESC) = 1;

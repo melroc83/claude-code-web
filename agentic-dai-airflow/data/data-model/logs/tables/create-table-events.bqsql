@@ -1,0 +1,93 @@
+CREATE OR REPLACE TABLE `agentic-dai.logs.events` (
+  logName STRING,
+  resource STRUCT<
+    type STRING,
+    labels STRUCT<
+      location STRING,
+      cluster_name STRING,
+      project_id STRING
+    >
+  >,
+  textPayload STRING,
+  jsonPayload STRUCT<
+    kind STRING,
+    apiversion STRING,
+    metadata STRUCT<
+      managedfields ARRAY<STRUCT<
+        operation STRING,
+        time STRING,
+        fieldstype STRING,
+        apiversion STRING,
+        manager STRING
+      >>,
+      uid STRING,
+      creationtimestamp STRING,
+      namespace STRING,
+      resourceversion STRING,
+      name STRING
+    >,
+    involvedobject STRUCT<
+      apiversion STRING,
+      kind STRING,
+      uid STRING,
+      namespace STRING,
+      name STRING,
+      resourceversion STRING
+    >,
+    type STRING,
+    lasttimestamp STRING,
+    reason STRING,
+    source STRUCT<
+      component STRING
+    >,
+    reportingcomponent STRING,
+    message STRING,
+    reportinginstance STRING
+  >,
+  timestamp TIMESTAMP,
+  receiveTimestamp TIMESTAMP,
+  severity STRING,
+  insertId STRING,
+  httpRequest STRUCT<
+    requestMethod STRING,
+    requestUrl STRING,
+    requestSize INT64,
+    status INT64,
+    responseSize INT64,
+    userAgent STRING,
+    remoteIp STRING,
+    serverIp STRING,
+    referer STRING,
+    cacheLookup BOOL,
+    cacheHit BOOL,
+    cacheValidatedWithOriginServer BOOL,
+    cacheFillBytes INT64,
+    protocol STRING
+  >,
+  operation STRUCT<
+    id STRING,
+    producer STRING,
+    first BOOL,
+    last BOOL
+  >,
+  trace STRING,
+  spanId STRING,
+  traceSampled BOOL,
+  sourceLocation STRUCT<
+    file STRING,
+    line INT64,
+    function STRING
+  >,
+  split STRUCT<
+    uid STRING,
+    index INT64,
+    totalSplits INT64
+  >,
+  errorGroups ARRAY<STRUCT<
+    id STRING
+  >>
+)
+PARTITION BY DATE(timestamp)
+OPTIONS (
+  expiration_timestamp=TIMESTAMP "9999-12-31T23:59:59.999Z"
+);
